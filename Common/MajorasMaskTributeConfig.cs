@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using ReLogic.Content;
+using Terraria.ID;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
@@ -56,6 +57,9 @@ public class ServerConfig : ModConfig
     public bool MurderForMasks { get; set; }
 
     [Header("Progression")]
+    [ReloadRequired]
+    public NPCDefinition MaskDropper { get; set; } = new NPCDefinition(NPCID.None);
+
     public bool SaveWorldAfterHardmodeStarts { get; set; }
 
     [DefaultValue(true)]

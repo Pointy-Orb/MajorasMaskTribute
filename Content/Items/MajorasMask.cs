@@ -1,6 +1,5 @@
 using Terraria;
-using Terraria.Utilities;
-using Terraria.IO;
+using Terraria.ModLoader.Config;
 using Terraria.Audio;
 using MajorasMaskTribute.Common;
 using Terraria.Localization;
@@ -83,7 +82,13 @@ public class MoonlordStuff : GlobalNPC
 
     public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
     {
-        if (npc.type != NPCID.MoonLordCore)
+        NPCDefinition maskDropper = ModContent.GetInstance<ServerConfig>().MaskDropper;
+        int configType = maskDropper.Type;
+        if (maskDropper.Type == NPCID.None || maskDropper.IsUnloaded)
+        {
+            configType = NPCID.MoonLordCore;
+        }
+        if (npc.type != configType)
         {
             return;
         }

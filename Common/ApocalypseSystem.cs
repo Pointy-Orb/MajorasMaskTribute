@@ -854,6 +854,7 @@ public class ApocalypseSystem : ModSystem
         PreservePylons.ReplacePylons(pylons);
         if (!Main.dedServ && ModContent.GetInstance<UIConfig>().PreserveMapBetweenResets)
         {
+            Main.clearMap = false;
             Main.Map.Load();
         }
         CycleCounter.cycles = temp + 1;

@@ -187,6 +187,15 @@ Items: {
 		DisplayName: This NPC can become a mask
 		Tooltip: ""
 	}
+
+	SaveScumSphere: {
+		DisplayName: Checkpoint Maker
+		Tooltip:
+			'''
+			Causes the current world state to be saved as the one that will be resetted to.
+			Debug item.
+			'''
+	}
 }
 
 Configs: {
@@ -310,6 +319,17 @@ Configs: {
 				Even if this setting is on, werewolves will still revert to their vanilla spawning logic if it is a blood moon or if the cycle is inactive.
 				'''
 			Label: Change Werewolf Spawning
+		}
+
+		MaskDropper: {
+			Label: Mask Dropping NPC Override
+			Tooltip:
+				'''
+				By default, the Moon Lord will drop Majora's Mask, the item needed to stop the cycle.
+				Setting this to something other than 'None' will allow you to instead have a different NPC drop it.
+
+				If this is set to a modded NPC that is unloaded, it will use Moon Lord by default.
+				'''
 		}
 	}
 

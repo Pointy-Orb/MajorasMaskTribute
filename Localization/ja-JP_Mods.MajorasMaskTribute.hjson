@@ -229,11 +229,11 @@ Configs: {
 		}
 
 		OldManDoesntAppearOnFirstDay: {
-			Label: Old Man Doesn't Appear On First Day
+			Label: ろうじんは最初の日にあらない
 			Tooltip:
 				'''
-				Originally a bug, but I thought the implications were interesting.
-				Hopefully self-explanatory.
+				元はこれがバグ。でも、効果が面白いと思った。
+				希望に自明。#check this part
 				'''
 		}
 
@@ -501,6 +501,6 @@ NPCIsHappyEnough: When NPC is happy enough
 Tiles.DoomMonolith.MapEntry: 凶運のモノリス
 
 ItemConditions: {
-	Hardmode: The ancient spirits of light and dark confine its power.
+	Hardmode: ひかりとやみの こだいの霊がこれのちからをかぎる。
 	Golem: Its power is countered by the jungle temple of sun.
 }
