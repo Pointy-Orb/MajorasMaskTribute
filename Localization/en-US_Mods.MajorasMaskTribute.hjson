@@ -54,25 +54,46 @@ NPCChats: {
 		FinalHoursHappy: I feel safer down here than up there. I know I'll probably die anyway...
 	}
 
-	Guide.FinalHours: It's too late! That moon is going to crash and kill us! If only we had more time...
-
 	BestiaryGirl: {
 		PreFinalHours: It's weird. People say that the moon is getting closer to us, but I haven't actually seen it!
-		FinalHours: Rahrg! Moon...scary!
+		FinalHours: Rahrg! Moon too big...scary!
 	}
 
+	WitchDoctor: {
+		PreFinalHours: The balance between the sun and moon has been disturbed. I sense a grave danger approaching...
+		FinalHours: Troublingly, I can't tell if even our spirits can withstand this cataclysm.
+	}
+
+	TravellingMerchant: {
+		FinalDay: Don't delay, act now! These deals won't last!
+		FinalHours: Let me out of here, you psychopath!
+	}
+
+	Guide.FinalHours: It's too late! That moon is going to crash and kill us! If only we had more time...
 	Merchant.FinalHours: Hard to believe I still have customers at a time like this...
 	Nurse.FinalHours: You're going to die and I can't help you. Sorry.
-	Angler.FinalHours: Don't look up. Just keep looking down. At the pond. Where the fish are.
-	Santa.FinalHours: I can't believe we only made it to three french hens!
+	Painter.FinalHours: So many emotions at once... Shame I don't have time to paint a description of this feeling.
 	DyeTrader.FinalHours: Yes, I know it looks red, but I can assure you this is silver dye!
-	TaxCollector.FinalHours: *sigh* Serves me right, I guess.
-	PartyGirl.FinalHours: Since there's nothing we can do about this, does anybody want to go out partying?
+	Golfer.FinalHours: I would have loved to enjoy these last hours with my sister. Too bad she's... y'know.
+	PartyGirl.FinalHours: Since there's nothing we can do about this, does anybody want to party like there's no tommorow?
+	Angler.FinalHours: Don't look up. Just keep looking down. At the pond. Where the fish are.
 	Stylist.FinalHours: One final cut so you can go without regrets?
+	Dryad.FinalHours: To think the lord of the moon would kill {0} like this. Can't believe I didn't see this coming.
+	DD2Bartender.FinalHours: How do you think Etheria is doing right now?
+	ArmsDealer.FinalHours: Do I really want to die hating {0}?
 	GoblinTinkerer.FinalHours: My latest invention allows us all to view our favorite memories together!
-	Wizard.FinalHours: I PROMISE this isn't my fault. I think...
+	Clothier.FinalHours: For some reason I feel driven to make a mask...
+	Mechanic.FinalHours: They said I need to go without regrets... Should I stop working on this and tell {0} how I feel?
+	TaxCollector.FinalHours: *sigh* Serves me right, I guess.
 	Pirate.FinalHours: I used to tell tall tales about things like this back in the days of yore...
-	WitchDoctor.FinalHours: Troublingly, I can't tell if even our spirits can withstand this cataclysm.
+	Truffle.FinalHours: They told me I was stupid for wanting to live on the surface. Not sure this is what they meant.
+	Wizard.FinalHours: I PROMISE this isn't my fault. I think...
+	Steampunker.FinalHours: My whole life, I've dreamed of going to the moon. So which jollykiller thought it would be funny to do it like this!?
+	Cyborg.FinalHours: Abnormally high moon levels detected. Contacting loved ones is advised.
+	Princess.FinalHours: I've tried telling those carpenters to evacuate, but they won't listen!
+	SantaClaus.FinalHours: I can't believe we only made it to three french hens!
+	SkeletonMerchant.FinalHours: The world's ending? Sorry, I don't keep in touch with what you surface folk are up to.
+	OldMan.FinalHours: There's still time! I'd rather die free than live another day with this curse!
 }
 
 Items: {

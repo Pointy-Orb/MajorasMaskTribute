@@ -1,3 +1,4 @@
- - Fixed a bug which prevented maps from being preserved properly in singleplayer
+ - Fixed a bug which prevented maps from being preserved properly in singleplayer when reset with an ocarina. This behavior has been kept for when the moon crashes.
  - Added a config option to customize when Final Hours triggers.
  - Added a cheats-only item that can be used to manually create checkpoints like the one that can be enabled for the start of Hardmode.
+ - Added special NPC dialogue for the final hours.
