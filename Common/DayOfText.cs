@@ -171,7 +171,7 @@ public class ApocalypseText : UIText
 
     public override void Update(GameTime gameTime)
     {
-        if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < 25 || ApocalypseSystem.apocalypseDay < 2 || Main.LocalPlayer.GetModPlayer<Content.Items.MMTimePlayer>().terminaWatch != Content.Items.MMTimePlayer.TerminaWatch.Off)
+        if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < ApocalypseSystem.FinalHoursStart || ApocalypseSystem.apocalypseDay < 2 || Main.LocalPlayer.GetModPlayer<Content.Items.MMTimePlayer>().terminaWatch != Content.Items.MMTimePlayer.TerminaWatch.Off)
         {
             SetText("");
             return;
@@ -183,8 +183,8 @@ public class ApocalypseText : UIText
         minutesLeft = Math.Truncate(minutesLeft);
         secondsLeft *= 60;
         var timeString = $"{hoursLeft.ToString("D1")}:{(minutesLeft < 10 ? "0" : "")}{minutesLeft.ToString()}:{(secondsLeft < 10 ? "0" : "")}{Math.Truncate(secondsLeft).ToString()}";
-        base.TextColor = Color.Lerp(Color.White, Color.IndianRed, Utils.GetLerpValue(25f, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
-        base.ShadowColor = Color.Lerp(Color.IndianRed, Color.DarkRed, Utils.GetLerpValue(25f, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
+        base.TextColor = Color.Lerp(Color.White, Color.IndianRed, Utils.GetLerpValue(ApocalypseSystem.FinalHoursStart, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
+        base.ShadowColor = Color.Lerp(Color.IndianRed, Color.DarkRed, Utils.GetLerpValue(ApocalypseSystem.FinalHoursStart, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
         SetText(timeString);
     }
 }
@@ -201,7 +201,7 @@ public class DayHUD : UIText
 
     public override void Update(GameTime gameTime)
     {
-        if ((Utils.GetDayTimeAs24FloatStartingFromMidnight() >= 25 && ApocalypseSystem.apocalypseDay >= 2) ||
+        if ((Utils.GetDayTimeAs24FloatStartingFromMidnight() >= ApocalypseSystem.FinalHoursStart && ApocalypseSystem.apocalypseDay >= 2) ||
                 Main.LocalPlayer.GetModPlayer<Content.Items.MMTimePlayer>().terminaWatch == Content.Items.MMTimePlayer.TerminaWatch.Classic ||
                 ModContent.GetInstance<UIConfig>().DisplayCurrentDay == CurrentDayDisplay.Off ||
                 (ModContent.GetInstance<UIConfig>().DisplayCurrentDay == CurrentDayDisplay.LastResort && Main.LocalPlayer.accWatch != 0) ||

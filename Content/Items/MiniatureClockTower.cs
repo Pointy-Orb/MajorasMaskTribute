@@ -9,6 +9,7 @@ using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using MajorasMaskTribute.Common;
 
 namespace MajorasMaskTribute.Content.Items;
 
@@ -59,7 +60,7 @@ public class MiniatureClockTower : ModItem
         else if (
             Main.curMusic == MusicLoader.GetMusicSlot(MajorasMaskTribute.mod, "Assets/Music/finalhours")
             && !broadcast
-            && !(Utils.GetDayTimeAs24FloatStartingFromMidnight() < 28.5 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > 25 && (Common.ApocalypseSystem.apocalypseDay >= 2 && !Main.dayTime))
+            && !(Utils.GetDayTimeAs24FloatStartingFromMidnight() < 28.5 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > ApocalypseSystem.FinalHoursStart && (Common.ApocalypseSystem.apocalypseDay >= 2 && !Main.dayTime))
         )
         {
             if (Utils.GetDayTimeAs24FloatStartingFromMidnight() % (5f / 60f) < 0.001f)
@@ -184,12 +185,12 @@ public class MiniatureClockTower : ModItem
                 bellsPlayed++;
             }
         }
-        else if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < 28.5 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > 25 && (Common.ApocalypseSystem.apocalypseDay >= 2 && !Main.dayTime))
+        else if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < 28.5 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > ApocalypseSystem.FinalHoursStart && (Common.ApocalypseSystem.apocalypseDay >= 2 && !Main.dayTime))
         {
             List<double> bellTimes = new();
-            for (int i = 0; i < 30; i++)
+            for (int i = 0; i < (27 - ApocalypseSystem.FinalHoursStart) * 12 + 5; i++)
             {
-                bellTimes.Add((double)(i * 5) / 60 + 25);
+                bellTimes.Add((double)(i * 5) / 60 + ApocalypseSystem.FinalHoursStart);
             }
             for (int i = 0; i < 12; i++)
             {
@@ -202,6 +203,8 @@ public class MiniatureClockTower : ModItem
             for (int i = 0; i < bellTimes.Count; i++)
             {
                 if (bellsPlayed > i)
+                    continue;
+                if (bellTimes[i] < ApocalypseSystem.FinalHoursStart)
                     continue;
                 if (Utils.GetDayTimeAs24FloatStartingFromMidnight() > bellTimes[i])
                 {

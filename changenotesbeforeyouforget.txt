@@ -1,1 +1,3 @@
- - Added the ability to specify a custom NPC to drop Majora's Mask
+ - Fixed a bug which prevented maps from being preserved properly in singleplayer
+ - Added a config option to customize when Final Hours triggers.
+ - Added a cheats-only item that can be used to manually create checkpoints like the one that can be enabled for the start of Hardmode.

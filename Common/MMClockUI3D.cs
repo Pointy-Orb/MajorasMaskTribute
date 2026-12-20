@@ -236,7 +236,7 @@ public class MMClockUIThreeD : UIElement
 
     private void DrawApocalypseUI(SpriteBatch spriteBatch, float scale)
     {
-        var color = Color.Lerp(new Color(255, 255, 0), new Color(190, 0, 0), Utils.GetLerpValue(25f, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
+        var color = Color.Lerp(new Color(255, 255, 0), new Color(190, 0, 0), Utils.GetLerpValue(ApocalypseSystem.FinalHoursStart, 28.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
         if (ApocalypseSystem.apocalypseDay > 2)
         {
             color = new Color(190, 0, 0);
@@ -279,7 +279,7 @@ public class MMClockUIThreeD : UIElement
         }
         moonPos.Y -= 52 * scale;
         float moonScale = 1f;
-        var moonColor = Color.Lerp(new Color(255, 255, 0), new Color(190, 0, 0), Utils.GetLerpValue(25f, 27.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
+        var moonColor = Color.Lerp(new Color(255, 255, 0), new Color(190, 0, 0), Utils.GetLerpValue(ApocalypseSystem.FinalHoursStart, 27.5f, Utils.GetDayTimeAs24FloatStartingFromMidnight(), true));
         if (apocalypseAnimProgress >= keyMiddle && apocalypseAnimProgress <= keyStart)
         {
             moonColor = Color.Lerp(Color.White, new Color(190, 0, 0), Utils.GetLerpValue(keyStart, keyMiddle, apocalypseAnimProgress, true));

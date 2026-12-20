@@ -11,6 +11,9 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
+using System;
+using MonoMod.Cil;
+using static Mono.Cecil.Cil.OpCodes;
 
 namespace MajorasMaskTribute.Content.Items;
 
@@ -214,6 +217,42 @@ public class OcarinaOfTimePlayer : ModPlayer
 {
     public SongPlaying songPlaying = SongPlaying.None;
     public int animationTimer = 0;
+    public bool DontSaveMap = false;
+
+    public override void Load()
+    {
+        IL_Player.SavePlayer += ILDontSaveMap;
+    }
+
+    public override void Unload()
+    {
+        IL_Player.SavePlayer -= ILDontSaveMap;
+    }
+
+    private static void ILDontSaveMap(ILContext il)
+    {
+        try
+        {
+            var c = new ILCursor(il);
+            var skip = il.DefineLabel();
+            c.GotoNext(i => i.MatchCall(typeof(Player).GetMethod(nameof(Player.InternalSaveMap))));
+            c.GotoPrev(i => i.MatchLdloc0());
+            c.EmitDelegate<Func<bool>>(() =>
+            {
+                bool dontSave = Main.LocalPlayer.GetModPlayer<OcarinaOfTimePlayer>().DontSaveMap;
+                Main.LocalPlayer.GetModPlayer<OcarinaOfTimePlayer>().DontSaveMap = false;
+                return dontSave;
+            });
+            c.Emit(Brtrue_S, skip);
+
+            c.GotoNext(MoveType.After, i => i.MatchCall(typeof(Player).GetMethod(nameof(Player.InternalSaveMap))));
+            c.MarkLabel(skip);
+        }
+        catch
+        {
+            MonoModHooks.DumpIL(ModContent.GetInstance<MajorasMaskTribute>(), il);
+        }
+    }
 
     public override bool CanUseItem(Item item)
     {
@@ -231,6 +270,7 @@ public class OcarinaOfTimePlayer : ModPlayer
 
     public static void SinglePlayerSave(object threadContext)
     {
+        Main.LocalPlayer.GetModPlayer<OcarinaOfTimePlayer>().DontSaveMap = true;
         Player.SavePlayer(Main.ActivePlayerFileData);
         FileUtilities.Copy(Main.ActivePlayerFileData.Path, Main.ActivePlayerFileData.Path + ".dayone", Main.ActivePlayerFileData.IsCloudSave);
         if (FileUtilities.Exists(Path.ChangeExtension(Main.ActivePlayerFileData.Path, ".tplr"), Main.ActivePlayerFileData.IsCloudSave))
@@ -261,6 +301,7 @@ public class OcarinaOfTimePlayer : ModPlayer
         {
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
+                Player.InternalSaveMap(Main.ActivePlayerFileData.IsCloudSave);
                 ThreadPool.QueueUserWorkItem(SinglePlayerSave);
                 ResetEverything();
             }
@@ -384,7 +425,6 @@ public class OcarinaOfTimePlayer : ModPlayer
         }
         if (Main.netMode == NetmodeID.SinglePlayer)
         {
-            MiniatureClockTowerPlayer.PlayRooster();
             ApocalypseSystem.dayOfText?.DisplayDayOf(true, 0, 72);
             ThreadPool.QueueUserWorkItem(ApocalypseSystem.ResetWorldInner);
         }

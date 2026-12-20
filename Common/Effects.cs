@@ -84,7 +84,7 @@ public class FinalNightEffect : ModSceneEffect
     {
         get
         {
-            return Utils.GetDayTimeAs24FloatStartingFromMidnight() >= 25 ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/finalhours") : 0;
+            return Utils.GetDayTimeAs24FloatStartingFromMidnight() >= ApocalypseSystem.FinalHoursStart ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/finalhours") : 0;
         }
     }
 
@@ -117,7 +117,7 @@ public class FinalNightEffect : ModSceneEffect
         {
             return false;
         }
-        if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < 25)
+        if (Utils.GetDayTimeAs24FloatStartingFromMidnight() < ApocalypseSystem.FinalHoursStart)
         {
             return !player.ZoneDirtLayerHeight && ((!player.ZoneRockLayerHeight && !player.ZoneUnderworldHeight) || Main.remixWorld);
         }

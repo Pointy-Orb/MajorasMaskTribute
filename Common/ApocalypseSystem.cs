@@ -39,7 +39,9 @@ public class ApocalypseSystem : ModSystem
 
     public static DayOfText dayOfText;
 
-    public static bool FinalHours => apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > 25f;
+    public static bool FinalHours => apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > FinalHoursStart;
+
+    public static int FinalHoursStart => 24 + ModContent.GetInstance<ServerConfig>().FinalHoursTime;
 
     public override void ModifyTimeRate(ref double timeRate, ref double tileUpdateRate, ref double eventUpdateRate)
     {
@@ -410,7 +412,7 @@ public class ApocalypseSystem : ModSystem
         {
             return;
         }
-        if (apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > 25 && !Main.snowMoon && !Main.pumpkinMoon)
+        if (apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > FinalHoursStart && !Main.snowMoon && !Main.pumpkinMoon)
         {
             if (!Main.bloodMoon)
             {
@@ -624,7 +626,7 @@ public class ApocalypseSystem : ModSystem
             backgroundColor = backgroundColor.MultiplyRGB(new Color(0.7f, 1f, 0.7f));
         }
         if (
-            ((apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > 25) || Main.LocalPlayer.GetModPlayer<Content.Tiles.DoomMonolithPlayer>().doomMonolithActive || Content.Tiles.DoomMonolithSystem.nearDoomMonolith)
+            ((apocalypseDay >= 2 && Utils.GetDayTimeAs24FloatStartingFromMidnight() > FinalHoursStart) || Main.LocalPlayer.GetModPlayer<Content.Tiles.DoomMonolithPlayer>().doomMonolithActive || Content.Tiles.DoomMonolithSystem.nearDoomMonolith)
             && !ModContent.GetInstance<ServerConfig>().VanillaBloodMoonLogic
             && (Main.bloodMoon || Main.SceneMetrics.BloodMoonMonolith || Main.LocalPlayer.bloodMoonMonolithShader)
         )

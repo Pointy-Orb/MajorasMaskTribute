@@ -47,6 +47,34 @@ DeathMessages: {
 	Moon5: "{0} died the same way as everyone else."
 }
 
+NPCChats: {
+	Demolitionist: {
+		PreFinalHours: They say that there moon's gonna destroy the world. Why can't we just blow it up?
+		FinalHoursUnhappy: I want to go back underground.
+		FinalHoursHappy: I feel safer down here than up there. I know I'll probably die anyway...
+	}
+
+	Guide.FinalHours: It's too late! That moon is going to crash and kill us! If only we had more time...
+
+	BestiaryGirl: {
+		PreFinalHours: It's weird. People say that the moon is getting closer to us, but I haven't actually seen it!
+		FinalHours: Rahrg! Moon...scary!
+	}
+
+	Merchant.FinalHours: Hard to believe I still have customers at a time like this...
+	Nurse.FinalHours: You're going to die and I can't help you. Sorry.
+	Angler.FinalHours: Don't look up. Just keep looking down. At the pond. Where the fish are.
+	Santa.FinalHours: I can't believe we only made it to three french hens!
+	DyeTrader.FinalHours: Yes, I know it looks red, but I can assure you this is silver dye!
+	TaxCollector.FinalHours: *sigh* Serves me right, I guess.
+	PartyGirl.FinalHours: Since there's nothing we can do about this, does anybody want to go out partying?
+	Stylist.FinalHours: One final cut so you can go without regrets?
+	GoblinTinkerer.FinalHours: My latest invention allows us all to view our favorite memories together!
+	Wizard.FinalHours: I PROMISE this isn't my fault. I think...
+	Pirate.FinalHours: I used to tell tall tales about things like this back in the days of yore...
+	WitchDoctor.FinalHours: Troublingly, I can't tell if even our spirits can withstand this cataclysm.
+}
+
 Items: {
 	OcarinaOfTime: {
 		DisplayName: Ocarina of Time
@@ -330,6 +358,15 @@ Configs: {
 
 				If this is set to a modded NPC that is unloaded, it will use Moon Lord by default.
 				'''
+		}
+
+		FinalHoursTime: {
+			Tooltip:
+				'''
+				The hour that Final Hours will trigger on the last night.
+				Offset from midnight.
+				'''
+			Label: Time 'Final Hours' begins
 		}
 	}
 

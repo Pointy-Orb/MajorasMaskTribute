@@ -45,6 +45,12 @@ public class ServerConfig : ModConfig
     [DrawTicks]
     public PauseDuringTransition PauseGameDuringDayTransitions { get; set; }
 
+    [Range(-4, 4)]
+    [DefaultValue(1)]
+    [DrawTicks]
+    [Slider]
+    public int FinalHoursTime { get; set; }
+
     public bool VanillaBloodMoonLogic { get; set; }
 
     public bool VanillaEclipseLogic { get; set; }
